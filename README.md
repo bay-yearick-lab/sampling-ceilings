@@ -5,6 +5,7 @@
     <a href="https://arxiv.org/abs/2606.28661"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2606.28661-b31b1b.svg"></a>
     <a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
     <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11+-blue.svg">
+    <a href="https://github.com/bay-yearick-lab/sampling-ceilings/actions/workflows/verify.yml"><img alt="verify" src="https://github.com/bay-yearick-lab/sampling-ceilings/actions/workflows/verify.yml/badge.svg"></a>
   </p>
 </p>
 
