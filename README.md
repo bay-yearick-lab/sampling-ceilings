@@ -24,6 +24,8 @@
   <em>The two ceilings. Left: selection (self-consistency) saturates at the modal ceiling while coverage keeps climbing, and the wedge between them is the identifiability gap. Right: the effective number of samples <code>n_eff = n/[1+(n-1)&rho;]</code> saturates at the correlation ceiling <code>1/&rho;</code>, so a problem sampled with intraclass correlation <code>&rho;</code> is worth at most <code>1/&rho;</code> independent draws, however large the budget.</em>
 </p>
 
+**In plain terms:** a reasoning model can generate a right answer long before it can pick one. Drawing more samples keeps raising the chance that *some* sample is correct, but majority voting stops improving, and correlated samples are worth far fewer than their count. This repo has the paper, figures, and code that make both limits precise.
+
 **Test-time scaling draws many samples from one model** and reports performance against the sample count `n`, accounting for the draws as if they were independent. They are not: samples from one model at a fixed temperature share a prompt, a decoding distribution, and recurring reasoning templates, so they are positively correlated. This note makes that precise with one borrowed instrument and turns the right stopping point into a single number any sampling run already reveals.
 
 **Key idea: test-time sampling is cluster sampling.** A problem is a cluster and its `n` attempts are correlated draws within it, so every same-problem quantity inherits the survey-sampling *design effect* `d_eff = 1 + (n-1)ρ`, where `ρ` is the intraclass correlation of the per-attempt success indicators. The usable count is therefore not `n` but the **effective number of samples**
@@ -32,7 +34,7 @@
 n_eff = n / [ 1 + (n-1) ρ ]   →   1/ρ   as n → ∞.
 ```
 
-The limit `1/ρ` is a hard **correlation ceiling**: beyond about `1/ρ` samples, extra draws are statistically redundant. The bottleneck is recognizing a right answer, not generating one.
+The limit `1/ρ` is a hard **correlation ceiling**: beyond about `1/ρ` samples, extra draws are statistically redundant.
 
 ## How it works
 
